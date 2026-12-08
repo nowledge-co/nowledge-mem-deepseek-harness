@@ -90,6 +90,15 @@ Ambient variables also work:
 - `NMEM_MCP_URL` or `NOWLEDGE_MEM_MCP_URL`
 - `NMEM_API_KEY`
 
+The selected Space also supplies the default for agent-initiated Mem MCP
+tools. Use the exact ID from `nmem --json spaces list`. The bundled HTTP
+connection accepts printable ASCII IDs without leading or trailing spaces.
+A nonblank `spaceId` in the profile takes precedence over `NMEM_SPACE`, and
+an explicit Space in a tool call takes precedence over both. Keep the
+`nowledge-mem` row enabled for the bundled MCP connection. To use the tools
+without automatic context, recall, or capture, set `contextOnSessionStart`,
+`recallOnPrompt`, and `syncOnTurnEnd` to `false`.
+
 ## Model Experience
 
 ### Startup Context

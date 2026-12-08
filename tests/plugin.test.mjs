@@ -67,6 +67,17 @@ function fixture(config = {}, api = 'execute', searchResponse) {
   return { session, requests, imports, warnings, importFinished: importFinished.promise, listeners, preStep }
 }
 
+test('the legacy HTTP Space header accepts only IDs it can carry unchanged', () => {
+  const exposed = []
+  const ctx = { on() {}, provide(name, value) { exposed.push([name, value]) } }
+  for (const spaceId of [' research ', '研究', 'with\tseparator']) {
+    assert.throws(() => apply(ctx, { spaceId }), /cannot be sent unchanged/)
+  }
+  assert.deepEqual(exposed, [], 'an unsupported destination must not expose a fallback scope')
+  apply(ctx, { spaceId: 'research notes' })
+  assert.deepEqual(exposed, [['nowledgeMemScope', { spaceId: 'research notes' }]])
+})
+
 test('recall preserves save-only date provenance through the search parser', async () => {
   const host = fixture({ contextOnSessionStart: false }, 'execute', {
     memories: [{ title: 'Deployment', content: 'Synthetic value.', created_at: '2026-11-01T08:30:00Z' }],
