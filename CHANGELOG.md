@@ -3,6 +3,7 @@
 ## [0.2.4] - Unreleased
 
 - Allow extra time for local Bridge notice checks under host load.
+- Use the profile's selected Space when agents save or search memories through MCP.
 
 ## 0.2.3 - 2026-11-26
 

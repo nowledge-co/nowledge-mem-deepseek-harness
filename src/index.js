@@ -105,7 +105,7 @@ function resolveConfig(config = {}) {
     maxThreadMessageChars: config.maxThreadMessageChars ?? DEFAULT_THREAD_MESSAGE_MAX_CHARS,
     commandTimeoutMs: config.commandTimeoutMs ?? DEFAULT_TIMEOUT_MS,
     stdoutMaxBytes: config.stdoutMaxBytes ?? DEFAULT_STDOUT_MAX_BYTES,
-    spaceId: optionalString(config.spaceId ?? process.env.NMEM_SPACE),
+    spaceId: optionalString(config.spaceId) ?? optionalString(process.env.NMEM_SPACE ?? process.env.NMEM_SPACE_ID),
     agentId: optionalString(config.agentId ?? process.env.NMEM_AGENT_ID),
     hostAgentId: optionalString(config.hostAgentId ?? process.env.NMEM_HOST_AGENT_ID),
   }
@@ -459,6 +459,7 @@ async function performImport(ctx, config, session, cursor, signal) {
 
 export function apply(ctx, config = {}) {
   const resolved = resolveConfig(config)
+  ctx.provide?.('nowledgeMemScope', { spaceId: resolved.spaceId })
   // Optional capabilities: older hosts retain automatic capture and recall.
   ctx.inject?.(['commands', 'sessionQuery'], child => {
     child.commands.register(historyCommand(child, resolved, async (signal, spaceId) => {
