@@ -2,6 +2,7 @@
 
 ## [0.2.4] - Unreleased
 
+- Admit DeepSeek Harness 0.3.0-rc.1 and 0.3.0-rc.2 through normal plugin installation.
 - Allow extra time for local Bridge notice checks under host load.
 - Use the profile's selected Space when agents save or search memories through MCP.
 
