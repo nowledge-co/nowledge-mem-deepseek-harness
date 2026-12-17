@@ -1,8 +1,11 @@
 # Changelog
 
-## [0.2.4] - Unreleased
+## [0.2.5] - Unreleased
 
-- Admit DeepSeek Harness 0.3.0-rc.1 and 0.3.0-rc.2 through normal plugin installation.
+- Support DSH 0.3.0-rc.1 through rc.3, including native session capture and history backfill. Thanks to @Zephinel for the initial compatibility fix.
+
+## [0.2.4]
+
 - Allow extra time for local Bridge notice checks under host load.
 - Use the profile's selected Space when agents save or search memories through MCP.
 
