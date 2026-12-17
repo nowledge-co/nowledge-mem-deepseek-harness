@@ -62,6 +62,15 @@ jobs:
           - dsh: 0.2.2-rc.5
             cordis: 4.1.0
             history: true
+          - dsh: 0.3.0-rc.1
+            cordis: 4.2.1
+            history: true
+          - dsh: 0.3.0-rc.2
+            cordis: 4.2.1
+            history: true
+          - dsh: 0.3.0-rc.3
+            cordis: 4.2.1
+            history: true
     defaults:
       run:
         shell: bash
@@ -86,7 +95,7 @@ jobs:
         if: matrix.host.history == true
         run: >-
           npm install --ignore-scripts --no-save --no-package-lock
-          @deepseek-ai/cordis@4.1.0
+          @deepseek-ai/cordis@${{ matrix.host.cordis }}
           @deepseek-ai/dsh-llm@${{ matrix.host.dsh }}
           @deepseek-ai/dsh-session@${{ matrix.host.dsh }}
           @deepseek-ai/dsh-session-format-v3-to-v4@${{ matrix.host.dsh }}
@@ -134,10 +143,6 @@ jobs:
           pnpm@12.15.0
       # pnpm ships a launcher placeholder until its platform installer runs.
       - run: node node_modules/pnpm/install.js
-      - if: startsWith(matrix.dsh, '0.3.')
-        run: npm test
-        env:
-          DSH_HISTORY_NATIVE_TEST: 'true'
       - run: node --import ./tests/setup.mjs --test --test-concurrency=1 tests/installed-host.test.mjs tests/installed-mcp.test.mjs
         env:
           DSH_INSTALLED_HOST_TEST: 'true'
