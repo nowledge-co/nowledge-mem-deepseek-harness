@@ -65,4 +65,3 @@ export function windowsCommandLine(args) {
 	rejectWindowsCmdEnvExpansion(args)
 	return args.map(quoteWindowsBatchArg).join(' ')
 }
-
